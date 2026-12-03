@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt
 
 from scipy.stats import skew
 from scipy.special import boxcox1p
+from scipy.optimize import nnls
 
 from sklearn.base import BaseEstimator, TransformerMixin, RegressorMixin
 from sklearn.compose import ColumnTransformer, make_column_selector
@@ -34,6 +35,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, RobustScaler
 from xgboost import XGBRegressor
 from lightgbm import LGBMRegressor
+from sklearn.kernel_ridge import KernelRidge
+from sklearn.svm import SVR
+
 
 try:
     import torch
@@ -302,6 +306,10 @@ models = {
         min_data_in_leaf=6, random_state=SEED, verbose=-1,
     ),
 }
+models["kridge"] = KernelRidge(alpha=0.6, kernel="polynomial", degree=2, coef0=2.5)
+models["svr"] = SVR(C=20, epsilon=0.008, gamma=0.0003)
+
+
 if HAVE_TORCH:
     models["mlp"] = TorchMLP()
 
@@ -320,11 +328,17 @@ for name, model in models.items():
     print(f"  {name:8s} CV RMSE: {scores[name]:.4f}")
 
 
-def blend(preds):
-    linear = (preds["lasso"] + preds["enet"]) / 2
-    boosted = (preds["gboost"] + preds["xgb"] + preds["lgbm"]) / 3
-    return 0.6 * linear + 0.4 * boosted
 
+BLEND_NAMES = ["lasso", "enet", "gboost", "xgb", "lgbm", "kridge", "svr"]
+
+A = np.column_stack([oof[n] for n in BLEND_NAMES])
+w, _ = nnls(A, y.values)
+w /= w.sum()
+weights = dict(zip(BLEND_NAMES, w))
+print("Blend weights:", {k: round(v, 3) for k, v in weights.items()})
+
+def blend(preds):
+    return sum(weights[n] * preds[n] for n in BLEND_NAMES)
 
 oof_blend = blend(oof)
 scores["blend"] = rmse(y, oof_blend)
