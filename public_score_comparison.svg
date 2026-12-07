@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="68" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#202c33">Kaggle House Prices: Public Score by Submission</text>
+<text x="80" y="112" font-family="Arial,sans-serif" font-size="20" fill="#52616b">Public leaderboard RMSE — lower is better</text>
+<line x1="488.1" y1="150" x2="488.1" y2="685" stroke="#d9e0e5" stroke-width="2"/>
+<text x="488.1" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#52616b">0.119</text>
+<line x1="684.2" y1="150" x2="684.2" y2="685" stroke="#d9e0e5" stroke-width="2"/>
+<text x="684.2" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#52616b">0.120</text>
+<line x1="880.3" y1="150" x2="880.3" y2="685" stroke="#d9e0e5" stroke-width="2"/>
+<text x="880.3" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#52616b">0.121</text>
+<line x1="1076.4" y1="150" x2="1076.4" y2="685" stroke="#d9e0e5" stroke-width="2"/>
+<text x="1076.4" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#52616b">0.122</text>
+<line x1="1272.5" y1="150" x2="1272.5" y2="685" stroke="#d9e0e5" stroke-width="2"/>
+<text x="1272.5" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#52616b">0.123</text>
+<line x1="1029.3" y1="145" x2="1029.3" y2="685" stroke="#52616b" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="365" y="234" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#24323a">Final targeted adjustment</text>
+<rect x="390.0" y="202" width="221.6" height="46" rx="5" fill="#17876b"/>
+<text x="623.6" y="233" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#24323a">0.11963</text>
+<text x="365" y="324" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#24323a">Fresh pipeline (previous best)</text>
+<rect x="390.0" y="292" width="639.3" height="46" rx="5" fill="#8da0ae"/>
+<text x="1041.3" y="323" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#24323a">0.12176</text>
+<text x="365" y="414" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#24323a">75/25 submission blend</text>
+<rect x="390.0" y="382" width="653.1" height="46" rx="5" fill="#8da0ae"/>
+<text x="1055.1" y="413" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#24323a">0.12183</text>
+<text x="365" y="504" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#24323a">Ordinal category model</text>
+<rect x="390.0" y="472" width="808.0" height="46" rx="5" fill="#8da0ae"/>
+<text x="1210.0" y="503" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#24323a">0.12262</text>
+<text x="365" y="594" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#24323a">Parameter-tuned model</text>
+<rect x="390.0" y="562" width="821.7" height="46" rx="5" fill="#8da0ae"/>
+<text x="1223.7" y="593" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#24323a">0.12269</text>
+<text x="1029.3" y="755" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#52616b">Previous best: 0.12176</text>
+<text x="80" y="775" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#12664f">Final score improved by 0.00213 (about 1.75%)</text>
+<text x="80" y="805" font-family="Arial,sans-serif" font-size="14" fill="#52616b">Reported Kaggle public leaderboard scores; local cross-validation scores are not included.</text>
+</svg>
